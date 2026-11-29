@@ -32,6 +32,13 @@ helm list -n $ns
 helm status traefik --namespace $ns
 
 helm upgrade --install traefik traefik/traefik --namespace $ns --values $values
+
+helm upgrade traefik traefik/traefik \
+  -n kube-system \
+  --version 42.4.3 \
+  -f values.yaml \
+  --server-side=false
+
 helm status traefik --namespace $ns
  
 # Check traefik crd
@@ -60,7 +67,7 @@ kubectl -n kube-system patch svc traefik --type=json \
     {"op":"replace","path":"/spec/ports/1/port","value":443}
   ]'
 
-kubectl -n kube-system patch svc traefik --type=json \            
+kubectl -n kube-system patch svc traefik --type=json \
   -p='[
     {"op":"replace","path":"/spec/ports/0/port","value":18080},
     {"op":"replace","path":"/spec/ports/1/port","value":18443}
