@@ -1,0 +1,16 @@
+ports:
+  web:
+    exposedPort: 18080
+    nodePort: 30080
+  websecure:
+    exposedPort: 18443
+    nodePort: 30443
+
+providers:
+  kubernetesGateway:
+    enabled: true
+    experimentalChannel: false
+
+service:
+  spec:
+    type: LoadBalancer
