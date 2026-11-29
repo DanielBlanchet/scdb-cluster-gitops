@@ -21,8 +21,19 @@ cd docker/compose
 helm repo update
 helm upgrade --install traefik traefik/traefik --namespace kube-system --values ~/Projets/SCDB/Build_kube_cluster/vars/traefik.yml
 helm upgrade --install traefik traefik/traefik -n kube-system --values ~/Projets/SCDB/scdb-k3s/infrastructure/overlays/prod/traefik-prod.yaml 
-helm upgrade traefik traefik/traefik 
+helm upgrade traefik traefik/traefik
 
+ns=traefik
+values=~/Projets/SCDB/Build_kube_cluster/vars/traefik.yml
+
+helm repo update
+helm search repo traefik/traefik --versions | head
+helm list -n $ns
+helm status traefik --namespace $ns
+
+helm upgrade --install traefik traefik/traefik --namespace $ns --values $values
+helm status traefik --namespace $ns
+ 
 # Check traefik crd
 kubectl get crd | grep gateway
 
@@ -99,10 +110,20 @@ helm repo update
 helm install argocd argo/argo-cd \
   -n argocd \
   --create-namespace
-  
-helm upgrade argocd argo/argo-cd
 
+# Upgrade ArgoCD
 
+cd \~/Projets/SCDB/scdb-k3s/apps/argocd/base/helm/test
+cd \~/Projets/SCDB/scdb-k3s/apps/argocd/base/helm/dev
+cd \~/Projets/SCDB/scdb-k3s/apps/argocd/base/helm/prod
+
+helm repo update
+helm search repo argo/argo-cd --versions | head
+
+helm -n argocd get values argocd -o yaml > argocd-values-before.yaml
+helm -n argocd get manifest argocd > argocd-manifest-before.yaml
+cp argocd-values-before.yaml values.yaml
+helm upgrade argocd argo/argo-cd -f ./values.yaml
 # Install MetalLB
 
 kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.14.5/config/manifests/metallb-native.yaml
