@@ -37,7 +37,8 @@ helm upgrade traefik traefik/traefik \
   -n kube-system \
   --version 42.4.3 \
   -f values.yaml \
-  --server-side=false
+  --server-side=false \
+  --dry-run=server
 
 helm status traefik --namespace $ns
  

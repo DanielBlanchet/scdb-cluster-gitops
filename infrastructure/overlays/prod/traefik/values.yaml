@@ -1,0 +1,20 @@
+service:
+  spec:
+    type: LoadBalancer
+
+ports:
+  web:
+    nodePort: 62080
+  websecure:
+    nodePort: 62443
+
+providers:
+  kubernetesGateway:
+    enabled: true
+    experimentalChannel: false
+
+gateway:
+  enabled: false
+
+gatewayClass:
+  enabled: false
